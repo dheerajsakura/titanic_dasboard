@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Disaster Analytics Dashboard - Academic Historical Registry</title>
+
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description"
+        content="An academic, interactive analytics dashboard exploring the Titanic disaster of April 15, 1912. Analyze passenger survival statistics, socio-demographic disparities, vessel schematics, and safety legacies.">
+    <meta name="keywords"
+        content="Titanic, Data Analytics, Dashboard, Passenger Registry, SOLAS, History, Sociology, Maritime Safety">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- FontAwesome Icons for Dashboard Premium Look -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- PAGE LOADER -->
+    <div id="loader">
+        <div class="loader-anchor">
+            <i class="fas fa-anchor"></i>
+        </div>
+        <div class="loader-logo">
+            TITANIC <span>ANALYTICS</span>
+        </div>
+        <div class="loader-bar">
+            <div class="loader-bar-fill"></div>
+        </div>
+        <div class="loader-text">COMPILING HISTORICAL DATASETS...</div>
+    </div>
+
+    <!-- STICKY HEADER / NAVIGATION -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-ship"></i> TITANIC <span>REGISTRY</span>
+            </a>
+
+            <!-- Mobile Menu Burger -->
+            <button class="hamburger" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links-wrapper">
+                <ul class="nav-links">
+                    <li><a href="#summary">Summary</a></li>
+                    <li><a href="#analytics">Analytics</a></li>
+                    <li><a href="#timeline">Timeline</a></li>
+                    <li><a href="#legacy">SOLAS Legacy</a></li>
+                    <li><a href="#predictor">Survival Predictor</a></li>
+                    <li><a href="#facts">Historical facts</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon moon-icon"></i>
+                    <i class="fas fa-sun sun-icon"></i>
+                </button>
+            </div>
+
+            <!-- Scroll Progress Indicator -->
+            <div class="scroll-progress-container">
+                <div id="scroll-progress" class="scroll-progress-bar"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <!-- Floating Iceberg Graphic -->
+        <svg class="hero-iceberg" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="100,20 130,90 170,120 30,120 70,80" fill="#e0f2fe" opacity="0.3" stroke="#93c5fd"
+                stroke-width="1.5" />
+            <polygon points="100,20 85,85 30,120" fill="#bae6fd" opacity="0.4" />
+            <polygon points="100,20 115,75 130,90 85,85" fill="#f8fafc" opacity="0.5" />
+        </svg>
+
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tagline">Sociodemographic & Regulation Analysis</span>
+                <h1>Titanic Disaster Analytics Dashboard</h1>
+                <p>An academic exploration of passenger demographics, lifeboat accessibility, structural design
+                    features, and the administrative regulations of April 15, 1912.</p>
+                <div class="btn-container">
+                    <a href="#summary" class="btn btn-primary">
+                        <i class="fas fa-chart-line"></i> Explore Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animated Waves -->
+        <div class="ocean-waves">
+            <div class="wave wave1"></div>
+            <div class="wave wave2"></div>
+            <div class="wave wave3"></div>
+        </div>
+    </section>
+
+    <!-- EXECUTIVE SUMMARY -->
+    <section id="summary" class="section">
+        <div class="container">
+            <h2 class="section-title">Executive Historical Summary</h2>
+            <p class="section-subtitle">A sociological and engineering assessment of the disaster</p>
+
+            <div class="summary-container">
+                <div class="summary-text">
+                    <h3>The Anatomy of a Catastrophe</h3>
+                    <p>On April 14, 1912, at 11:40 PM, the RMS Titanic struck an iceberg in the North Atlantic during
+                        her maiden voyage. Within two hours and forty minutes, the vessel sank, resulting in the deaths
+                        of over 1,500 passengers and crew. It remains one of the deadliest single commercial peacetime
+                        maritime disasters in modern history.</p>
+                    <p>This analytics dashboard evaluates the dataset of the disaster to demonstrate how social class
+                        structure (Passenger Class), gender norms, age divisions, and regulatory loopholes dictated
+                        survival outcomes. The data presents a clear picture of how structural privilege translated
+                        directly to life-saving access on that cold morning.</p>
+
+                    <div class="summary-citation">
+                        "The loss of the Titanic was a defining event of the early 20th century, revealing deep
+                        divisions of class and the severe limitations of contemporary technology and policy."
+                    </div>
+                </div>
+
+                <div class="summary-stat-box">
+                    <div class="summary-mini-card">
+                        <h4 id="mini-stat-ton">46,328</h4>
+                        <p>Gross Register Tonnage (GRT)</p>
+                    </div>
+                    <div class="summary-mini-card">
+                        <h4 id="mini-stat-crew">885</h4>
+                        <p>Total Crew Members</p>
+                    </div>
+                    <div class="summary-mini-card">
+                        <h4 id="mini-stat-life">1,178</h4>
+                        <p>Approved Lifeboat Capacity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METRICS CARD GRID -->
+    <section class="section" style="background-color: var(--bg-secondary); padding: 50px 0;">
+        <div class="container">
+            <div class="stats-grid">
+                <!-- Total Passengers -->
+                <div class="glass-card stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number" id="stat-total-val" data-target="100">0</div>
+                    <div class="stat-label">Dataset Sample</div>
+                    <div class="stat-desc">Registry Subsample</div>
+                </div>
+
+                <!-- Survivors -->
+                <div class="glass-card stat-card survivors">
+                    <div class="stat-icon"><i class="fas fa-circle-check"></i></div>
+                    <div class="stat-number" id="stat-survivors-val" data-target="0">0</div>
+                    <div class="stat-label">Survivors</div>
+                    <div class="stat-desc">Total Saved In Sample</div>
+                </div>
+
+                <!-- Casualties -->
+                <div class="glass-card stat-card casualties">
+                    <div class="stat-icon"><i class="fas fa-circle-xmark"></i></div>
+                    <div class="stat-number" id="stat-casualties-val" data-target="0">0</div>
+                    <div class="stat-label">Casualties</div>
+                    <div class="stat-desc">Total Perished In Sample</div>
+                </div>
+
+                <!-- Survival Rate -->
+                <div class="glass-card stat-card">
+                    <div class="stat-icon"><i class="fas fa-percent"></i></div>
+                    <div class="stat-number" id="stat-rate-val" data-target="0">0%</div>
+                    <div class="stat-label">Survival Rate</div>
+                    <div class="stat-desc">Dataset Average</div>
+                </div>
+
+                <!-- Male Survivors -->
+                <div class="glass-card stat-card">
+                    <div class="stat-icon"><i class="fas fa-mars"></i></div>
+                    <div class="stat-number" id="stat-male-val" data-target="0">0</div>
+                    <div class="stat-label">Male Survivors</div>
+                    <div class="stat-desc" id="stat-male-desc">Calculating...</div>
+                </div>
+
+                <!-- Female Survivors -->
+                <div class="glass-card stat-card">
+                    <div class="stat-icon"><i class="fas fa-venus"></i></div>
+                    <div class="stat-number" id="stat-female-val" data-target="0">0</div>
+                    <div class="stat-label">Female Survivors</div>
+                    <div class="stat-desc" id="stat-female-desc">Calculating...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PASSENGER ANALYTICS (CHARTS) -->
+    <section id="analytics" class="section">
+        <div class="container">
+            <h2 class="section-title">Passenger Demographic Analytics</h2>
+            <p class="section-subtitle">Evaluating survival variables through class structure, gender distributions, and
+                age distributions</p>
+
+            <div class="charts-grid">
+                <!-- Survival by Gender -->
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <h3>Survival by Gender Disparity</h3>
+                        <button class="chart-info-btn" aria-label="Learn about Gender Disparity"><i
+                                class="fas fa-circle-question"></i></button>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="chart-gender"></canvas>
+                    </div>
+                    <div class="chart-analysis-sidebar">
+                        <strong>Sociological Context:</strong>
+                        The "Women and Children First" doctrine (Birkenhead drill) was strictly enforced by Chief
+                        Officer Wilde and Second Officer Lightoller. This resulted in an enormous gender gap: women had
+                        a 75% survival rate, whereas men had only 20% in this dataset.
+                    </div>
+                </div>
+
+                <!-- Survival by Passenger Class -->
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <h3>Survival by Socio-Economic Class</h3>
+                        <button class="chart-info-btn" aria-label="Learn about Class Disparity"><i
+                                class="fas fa-circle-question"></i></button>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="chart-class"></canvas>
+                    </div>
+                    <div class="chart-analysis-sidebar">
+                        <strong>Sociological Context:</strong>
+                        First-class passengers resided higher on the decks, closer to the lifeboats, and faced few
+                        barriers. Third-class passengers were isolated below decks behind safety partitions. The data
+                        shows 60% survival in First Class compared to only 25% in Third Class.
+                    </div>
+                </div>
+
+                <!-- Age Distribution -->
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <h3>Survival by Age Bins (Histogram)</h3>
+                        <button class="chart-info-btn" aria-label="Learn about Age Distribution"><i
+                                class="fas fa-circle-question"></i></button>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="chart-age"></canvas>
+                    </div>
+                    <div class="chart-analysis-sidebar">
+                        <strong>Sociological Context:</strong>
+                        Children (ages 0-9) had a relatively high survival rate (especially in 1st/2nd class) due to
+                        evacuation protocols. In contrast, young working-age men (ages 20-39), who composed the majority
+                        of the third-class passenger list, suffered the highest mortality rates.
+                    </div>
+                </div>
+
+                <!-- Passenger Embarkation Locations -->
+                <div class="glass-card chart-card">
+                    <div class="chart-header">
+                        <h3>Embarkation Point Breakdown</h3>
+                        <button class="chart-info-btn" aria-label="Learn about Embarkation Point"><i
+                                class="fas fa-circle-question"></i></button>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="chart-embarkation"></canvas>
+                    </div>
+                    <div class="chart-analysis-sidebar">
+                        <strong>Sociological Context:</strong>
+                        Embarkation distribution maps the socio-geographic background of passengers. Southampton was the
+                        primary hub. Cherbourg had a higher concentration of wealthy travelers. Queenstown was almost
+                        exclusively composed of third-class emigrants seeking manual labor opportunities in the United
+                        States.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INCIDENT DETAILS DASHBOARD -->
+    <section class="section" style="background-color: var(--bg-secondary); padding: 60px 0;">
+        <div class="container">
+            <h2 class="section-title" style="margin-bottom: 30px;">Environmental Incident Logs</h2>
+            <div class="details-grid">
+                <!-- Date and Time -->
+                <div class="glass-card detail-card">
+                    <div class="detail-icon"><i class="far fa-clock"></i></div>
+                    <div class="detail-value">April 14, 11:40 PM</div>
+                    <div class="detail-label">Collision Date & Time</div>
+                </div>
+                <!-- Location Coordinates -->
+                <div class="glass-card detail-card">
+                    <div class="detail-icon"><i class="fas fa-compass"></i></div>
+                    <div class="detail-value">41° 46' N, 49° 56' W</div>
+                    <div class="detail-label">Sinking Coordinates</div>
+                </div>
+                <!-- Weather Conditions -->
+                <div class="glass-card detail-card">
+                    <div class="detail-icon"><i class="fas fa-wind"></i></div>
+                    <div class="detail-value">Calm, Starless Sky</div>
+                    <div class="detail-label">Weather State</div>
+                </div>
+                <!-- Water Temperature -->
+                <div class="glass-card detail-card danger-card">
+                    <div class="detail-icon"><i class="fas fa-temperature-low"></i></div>
+                    <div class="detail-value">28°F (-2°C)</div>
+                    <div class="detail-label">Water Temperature</div>
+                </div>
+                <!-- Number of Lifeboats -->
+                <div class="glass-card detail-card">
+                    <div class="detail-icon"><i class="fas fa-life-ring"></i></div>
+                    <div class="detail-value">20 Lifeboats</div>
+                    <div class="detail-label">Total Carried</div>
+                </div>
+                <!-- Rescue Ship -->
+                <div class="glass-card detail-card">
+                    <div class="detail-icon"><i class="fas fa-anchor"></i></div>
+                    <div class="detail-value">RMS Carpathia</div>
+                    <div class="detail-label">Rescue Vessel</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INCIDENT TIMELINE SECTION -->
+    <section id="timeline" class="section">
+        <div class="container">
+            <h2 class="section-title">Chronological Incident Timeline</h2>
+            <p class="section-subtitle">Hour-by-hour operational logs of the Titanic's final hours</p>
+
+            <div class="timeline-wrapper">
+                <div class="timeline-line"></div>
+
+                <!-- Departure -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">April 10, 1912 - 12:00 PM</div>
+                    <div class="timeline-card">
+                        <h4>Departure from Southampton</h4>
+                        <p>Titanic casts off from Southampton, England, narrowly avoiding a collision with the SS New
+                            York. She sets sail for Cherbourg, France, and Queenstown, Ireland, before embarking across
+                            the Atlantic.</p>
+                    </div>
+                </div>
+
+                <!-- Warning Signs -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">April 14, 1912 - 09:00 PM</div>
+                    <div class="timeline-card">
+                        <h4>Ice Warnings Ignored</h4>
+                        <p>Throughout the day, wireless operators receive multiple messages from other ships (Baltic,
+                            Amerika, Mesaba) reporting ice fields. Some messages fail to reach Captain Smith on the
+                            bridge due to wireless traffic overload.</p>
+                    </div>
+                </div>
+
+                <!-- Collision -->
+                <div class="timeline-item disaster">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">April 14, 1912 - 11:40 PM</div>
+                    <div class="timeline-card">
+                        <h4>Iceberg Collision</h4>
+                        <p>Lookout Frederick Fleet spots an iceberg directly ahead. First Officer William Murdoch orders
+                            the ship "hard a-starboard" and engines reversed, but the starboard bow scrapes the iceberg,
+                            opening the hull to the sea.</p>
+                    </div>
+                </div>
+
+                <!-- Distress Call -->
+                <div class="timeline-item disaster">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">April 15, 1912 - 12:15 AM</div>
+                    <div class="timeline-card">
+                        <h4>Distress Signals Sent</h4>
+                        <p>Captain Smith inspects the damage with ship designer Thomas Andrews, who estimates the ship
+                            has less than two hours to live. Wireless operators begin transmitting CQD and SOS distress
+                            signals.</p>
+                    </div>
+                </div>
+
+                <!-- Lifeboat Launch -->
+                <div class="timeline-item disaster">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">April 15, 1912 - 12:45 AM</div>
+                    <div class="timeline-card">
+                        <h4>First Lifeboat Launched</h4>
+                        <p>Lifeboat No. 7 is lowered with only 28 people on board, despite a capacity of 65. Evacuation
+                            instructions are disorganized, and many passengers refuse to board, believing the ship is
+                            safer than the ocean.</p>
+                    </div>
+                </div>
+
+                <!-- Sinking -->
+                <div class="timeline-item disaster">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">April 15, 1912 - 02:20 AM</div>
+                    <div class="timeline-card">
+                        <h4>Vessel Sinking & Breakup</h4>
+                        <p>As the stern rises out of the water, the structural stress causes the ship to break in two
+                            between the third and fourth funnels. The bow sinks immediately, and the stern stands
+                            vertical before plunging down.</p>
+                    </div>
+                </div>
+
+                <!-- Rescue -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">April 15, 1912 - 04:00 AM</div>
+                    <div class="timeline-card">
+                        <h4>Rescue Operations</h4>
+                        <p>RMS Carpathia, having rushed at maximum speed through ice fields, arrives at the coordinate
+                            log. Over the next four hours, Carpathia rescues 710 freezing survivors from the lifeboats.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VESSEL SAFETY LEGACY & SOLAS POLICY -->
+    <section id="legacy" class="section" style="background-color: var(--bg-secondary);">
+        <div class="container">
+            <div class="legacy-grid">
+                <div class="legacy-info">
+                    <h3>Vessel Architecture & Policy Legacy</h3>
+                    <p>The sinking of the Titanic was a pivotal turning point in maritime engineering and international
+                        policy. Prior to 1912, British Board of Trade regulations stipulated that ships over 10,000 tons
+                        only required lifeboat capacity for 9,625 people (increased to 11,780 in later revisions),
+                        regardless of the actual passenger count. This regulation was based on the outdated assumption
+                        that modern ships were "their own lifeboats" and would stay afloat long enough for shuttle
+                        transfers.</p>
+                    <p>Furthermore, Titanic's watertight bulkheads were only designed to extend up to the E-deck
+                        (approximately 15 feet above the waterline). When the first five compartments flooded, the ship
+                        trimmed by the bow, pulling the bulkheads down and causing water to spill over into successive
+                        compartments like an ice-cube tray.</p>
+
+                    <ul class="legacy-points">
+                        <li><strong>Lifeboats for All:</strong> Every merchant vessel must carry sufficient lifeboat
+                            capacity for 100% of the passengers and crew.</li>
+                        <li><strong>Continuous Radio Watch:</strong> Mandated 24-hour wireless telegraphy monitoring on
+                            all ocean passenger ships.</li>
+                        <li><strong>International Ice Patrol:</strong> Founded the patrol to monitor and report icebergs
+                            in shipping lanes.</li>
+                        <li><strong>SOLAS Convention:</strong> Convened the first International Convention for the
+                            Safety of Life at Sea in 1914.</li>
+                    </ul>
+                </div>
+
+                <div class="solas-card">
+                    <span class="solas-tag">SOLAS 1914 Treaty</span>
+                    <h4>Administrative Regulatory Shift</h4>
+                    <p>The tragedy prompted a shift in how risk is managed on commercial waters. Rather than relying on
+                        the "unsinkable" claims of shipbuilders, international treaties were signed to enforce strict
+                        operational protocols.</p>
+                    <p>Subsequent treaties revised structural design standards: requiring double hulls, rising bulkhead
+                        walls, and active fire protection barriers.</p>
+                    <p style="font-style: italic; font-size: 0.85rem; color: var(--accent-gold);">
+                        "Safety at sea is not an engineering variable; it is a regulatory mandate enforced by
+                        international consensus."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SURVIVAL PREDICTOR SECTION -->
+    <section id="predictor" class="section">
+        <div class="container">
+            <h2 class="section-title">Survival Probability Predictor</h2>
+            <p class="section-subtitle">Input passenger characteristics to calculate machine learning survival outcomes</p>
+
+            <div class="glass-card predictor-card" style="max-width: 800px; margin: 0 auto;">
+                <form id="predictionForm" class="predictor-form">
+                    <div class="predictor-grid">
+                        <!-- Passenger Class -->
+                        <div class="control-group">
+                            <label for="Pclass"><i class="fas fa-crown"></i> Passenger Class</label>
+                            <select id="Pclass" class="input-control">
+                                <option value="1">1st Class (Elite/Upper)</option>
+                                <option value="2">2nd Class (Middle)</option>
+                                <option value="3" selected>3rd Class (Lower/Emigrant)</option>
+                            </select>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="control-group">
+                            <label for="Sex"><i class="fas fa-venus-mars"></i> Gender</label>
+                            <select id="Sex" class="input-control">
+                                <option value="0">Female</option>
+                                <option value="1">Male</option>
+                            </select>
+                        </div>
+
+                        <!-- Title -->
+                        <div class="control-group">
+                            <label for="Title"><i class="fas fa-signature"></i> Title</label>
+                            <select id="Title" class="input-control">
+                                <option value="2">Mrs</option>
+                                <option value="3">Miss</option>
+                                <option value="5">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Age -->
+                        <div class="control-group">
+                            <label for="Age"><i class="fas fa-calendar-day"></i> Age Group</label>
+                            <select id="Age" class="input-control">
+                                <option value="10">Child (0-17 years)</option>
+                                <option value="25" selected>Young Adult (18-35 years)</option>
+                                <option value="45">Adult (36-60 years)</option>
+                                <option value="70">Senior (60+ years)</option>
+                            </select>
+                        </div>
+
+                        <!-- Embarked -->
+                        <div class="control-group">
+                            <label for="Embarked"><i class="fas fa-anchor"></i> Port of Embarkation</label>
+                            <select id="Embarked" class="input-control">
+                                <option value="2" selected>Southampton (S)</option>
+                                <option value="0">Cherbourg (C)</option>
+                                <option value="1">Queenstown (Q)</option>
+                            </select>
+                        </div>
+
+                        <!-- Fare -->
+                        <div class="control-group">
+                            <label for="Fare"><i class="fas fa-ticket"></i> Fare Bracket</label>
+                            <select id="Fare" class="input-control">
+                                <option value="5">Low (0-7 £)</option>
+                                <option value="20" selected>Medium (8-31 £)</option>
+                                <option value="80">High (32+ £)</option>
+                            </select>
+                        </div>
+
+                        <!-- Family Type -->
+                        <div class="control-group">
+                            <label for="Fam_type"><i class="fas fa-users"></i> Family Type</label>
+                            <select id="Fam_type" class="input-control">
+                                <option value="0">Alone</option>
+                                <option value="1">Small Family (1-3 members)</option>
+                                <option value="2">Large Family (4+ members)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="predictor-actions">
+                        <button type="submit" class="btn btn-primary btn-predict">
+                            <i class="fas fa-brain"></i> Calculate Survival Probability
+                        </button>
+                        <button type="reset" id="resetBtn" class="btn btn-secondary btn-reset">
+                            <i class="fas fa-undo"></i> Reset Parameters
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Result Panel -->
+                <div id="predictor-result-panel" class="predictor-result-panel">
+                    <div class="result-divider"></div>
+                    <div class="result-content">
+                        <div class="result-icon-wrapper" id="result-icon-wrapper">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="result-details">
+                            <h3 id="result-text">Outcome</h3>
+                            <p id="probability-text">Calculated Survival Probability</p>
+                            <div class="prob-bar-container">
+                                <div id="prob-bar" class="prob-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORICAL FACTS CARDS -->
+    <section id="facts" class="section" style="background-color: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="section-title">Archival Historical Facts</h2>
+            <p class="section-subtitle">Documented details on construction, provisions, and passengers</p>
+
+            <div class="facts-grid">
+                <!-- Fact 1 -->
+                <div class="glass-card fact-card">
+                    <div class="fact-badge">Construction</div>
+                    <h3>The Belfast Shipyard</h3>
+                    <p>Titanic was built in Belfast, Ireland, by Harland & Wolff. Construction began in 1909 and
+                        required over 3,000 workers. The ship used approximately 3 million steel rivets, which
+                        metallurgical analysis later revealed contained high levels of slag, causing them to shear off
+                        easily upon impact with the iceberg.</p>
+                </div>
+
+                <!-- Fact 2 -->
+                <div class="glass-card fact-card">
+                    <div class="fact-badge">Logistics</div>
+                    <h3>Provision Requirements</h3>
+                    <p>The vessel carried 75,000 lbs of fresh meat, 40,000 fresh eggs, 36,000 apples, and 1,500 gallons
+                        of milk. She was equipped with a state-of-the-art gymnasium, squash court, Turkish bath, and
+                        electric baths. First-class tickets cost up to £870 (over £90,000 today).</p>
+                </div>
+
+                <!-- Fact 3 -->
+                <div class="glass-card fact-card">
+                    <div class="fact-badge">Music</div>
+                    <h3>The Band Played On</h3>
+                    <p>The Titanic's eight-member band, led by Wallace Hartley, played ragtime and hymns to calm
+                        passengers as the ship sank. None of the band members survived. Their bravery was commended
+                        worldwide, and Hartley's violin, recovered in 1912, was auctioned in 2013 for £900,000.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Titanic Disaster Analytics Project</h4>
+                    <p>An academic historical registry tool designed to examine survival demographics, vessel
+                        architecture, and maritime safety legals. Created using vanilla web standards for academic
+                        research. All data represents official historical registries.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Reference Sources</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.archives.gov/" target="_blank" rel="noopener"><i
+                                    class="fas fa-file-signature"></i> US National Archives</a></li>
+                        <li><a href="https://www.nationalarchives.gov.uk/" target="_blank" rel="noopener"><i
+                                    class="fas fa-building"></i> UK National Archives</a></li>
+                        <li><a href="https://www.imo.org/" target="_blank" rel="noopener"><i class="fas fa-anchor"></i>
+                                IMO SOLAS Treaties</a></li>
+                        <li><a href="https://www.encyclopedia-titanica.org/" target="_blank" rel="noopener"><i
+                                    class="fas fa-book-open"></i> Encyclopedia Titanica</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Social & Academic Links</h4>
+                    <div class="footer-socials">
+                        <a href="https://github.com/dheerajsakura" class="social-icon" aria-label="GitHub Repository"
+                            target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+                        <a href="https://orcid.org" class="social-icon" aria-label="ORCID Academic" target="_blank"
+                            rel="noopener"><i class="fab fa-orcid"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Titanic Analytics Dashboard. Open-source educational project.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- Dynamic JavaScript file -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
